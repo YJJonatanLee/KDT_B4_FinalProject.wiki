@@ -28,7 +28,7 @@
 	- 결과 페이지 링크를 복사할 수 있다.
 - 이미지 저장
 	- 결과 이미지를 '네모네모.png'로 저장한다.
-## Members
+## Members & Roles
 | 멤버 | 역할 | github |
 |--|--|--|
 | 이영준 | 데이터 수집 및 라벨링 | [@YJJonatanLee](https://github.com/YJJonatanLee) |
