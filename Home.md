@@ -10,10 +10,10 @@
 - 웹 서버 :  Amazon linux2 
 - 모델 서빙 : pytorch
 
-## Documentation
-### 서비스 소개
-### 페이지 소개
-### 기능 소개
+# Documentation
+## 서비스 소개
+## 페이지 소개
+## 기능 소개
 - 카메라 및 갤러리
 	- 사용자의 카메라와 갤러리에 접근하여 사진을 받아올 수 있다,
 - 캐릭터 생성
@@ -28,7 +28,7 @@
 	- 결과 페이지 링크를 복사할 수 있다.
 - 이미지 저장
 	- 결과 이미지를 '네모네모.png'로 저장한다.
-### Members
+## Members
 | 멤버 | 역할 | github |
 |--|--|--|
 | 이영준 | 데이터 수집 및 라벨링 | [@YJJonatanLee](https://github.com/YJJonatanLee) |
@@ -36,8 +36,9 @@
 | 주소미 | frontend & backend(Django), 디자인 | [@som2303](https://github.com/som2303) |
 | 김보섭 | frontend & backend(Django) | [@platypus46](https://github.com/platypus46) |
 | 공통 | AI 모델 설계 및 구현, 데이터 및 모델 개선 | -  |
-### Tools
-### Database
+## Tools
+## Database
+### code
 <pre>
 <code>
 class Photos(models.Model):
@@ -59,15 +60,15 @@ background_photo = models.ImageField(upload_to="background",null=True)
 | background_color | 사용자가 선택한 배경색 |
 | background_photo | 최종 이미지 |
 
-## Models
-### 모델 소개
-### 모델 선정
-### Augmentation
-### 성능
-## API
-## References
+# Models
+## 모델 소개
+## 모델 선정
+## Augmentation
+## 성능
+# API
+# References
 - Naver API(face recognition)
 - Pytorch
-## Main Code
-## Limitation
+# Main Code
+# Limitation
  - 학습 데이터와 실제 데이터의 차이로 성능 차이가 있을 수 있다.
