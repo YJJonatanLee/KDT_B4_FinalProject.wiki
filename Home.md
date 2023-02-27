@@ -38,6 +38,7 @@
 | 공통 | AI 모델 설계 및 구현, 데이터 및 모델 개선 | -  |
 ### Tools
 ### Database
+<pre>
 <code>
 class Photos(models.Model):
 id = models.AutoField(primary_key=True)
@@ -47,6 +48,7 @@ converted_photo = models.ImageField(upload_to="converted",null=True)
 background_color = models.CharField(default='#ffffff',max_length=10,null=True)
 background_photo = models.ImageField(upload_to="background",null=True)
 </code>
+</pre>
 
 | 이름 | 설명 |
 |--|--|
