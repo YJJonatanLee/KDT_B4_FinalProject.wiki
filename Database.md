@@ -1,4 +1,4 @@
-# Code
+# [Code](https://github.com/YJJonatanLee/KDT_B4_FinalProject/blob/main/finalproject/b4/models.py)
 ``` python
 class Photos(models.Model):
 id = models.AutoField(primary_key=True)
