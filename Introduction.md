@@ -32,3 +32,5 @@
 | 주소미 | frontend & backend(Django), 디자인 | [@som2303](https://github.com/som2303) |
 | 김보섭 | frontend & backend(Django) | [@platypus46](https://github.com/platypus46) |
 | 공통 | AI 모델 설계 및 구현, 데이터 및 모델 개선 | -  |
+# Limitation
+ - 학습 데이터와 실제 데이터의 차이로 성능 차이가 있을 수 있다.
