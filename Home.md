@@ -5,5 +5,5 @@
 - Models
 - Code
 # Refernces
-- API
-- Pytorch
+- [API(Clova Face Recognition)](https://developers.naver.com/docs/clova/api/CFR/API_Guide.md#Overview)
+- [Pytorch](https://pytorch.org/vision/main/models.html)
