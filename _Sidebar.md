@@ -3,4 +3,4 @@
 - [Database](https://github.com/YJJonatanLee/KDT_B4_FinalProject/wiki/Database)
 - [Models](https://github.com/YJJonatanLee/KDT_B4_FinalProject/wiki/Models)
 - [Files](https://github.com/YJJonatanLee/KDT_B4_FinalProject/wiki/Files)
-- [Main Code](https://github.com/YJJonatanLee/KDT_B4_FinalProject/wiki/Main Code)
+- [Main Code](https://github.com/YJJonatanLee/KDT_B4_FinalProject/wiki/Main-Code)
