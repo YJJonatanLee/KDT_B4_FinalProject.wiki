@@ -17,11 +17,73 @@
 * 기존 경량화 모델들 보다 더 작은 크기의 모델로도 더 나은 성능을 보여줄 수 있는 모델.
 
 # Augmentation
-## transforms.RandomHorizontalFlip(p=0.5)
-## transforms.RandomRotation(30)
-## transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225])])
-##
-##
+
+## transforms.RandomHorizontalFlip()
+<pre>
+<code>
+transforms.RandomHorizontalFlip(p=0.5)
+</code>
+</pre>
+* 이미지를 좌우반전한다.
+* 확률의 기본값은 50%로, p 옵션으로 확률을 조정할 수 있다.
+
+## transforms.RandomRotation()
+<pre>
+<code>
+transform = transforms.RandomRotation(30)
+</code>
+</pre>
+* 주어진 각도(degree)에 랜덤하게 회전시킨다. 
+* 각도는 (-degree, +degree) 사이만큼 회전한다.
+* center 옵션으로 회전의 중심점을 지정할 수 있다.
+
+## transforms.Normalize()
+<pre>
+<code>
+transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225])])
+</code>
+</pre>
+* 주어진 각도(degree)에 랜덤하게 회전시킨다. 
+* 각도는 (-degree, +degree) 사이만큼 회전한다.
+* center 옵션으로 회전의 중심점을 지정할 수 있다.
+
+## transforms.RandomAffine()
+<pre>
+<code>
+transform = transforms.RandomAffine(180, shear=20)
+</code>
+</pre>
+* Affine 공간에서 RandomRotation과 같이 degrees를 받아서 회전시킨다.
+* shear같이 기울이는 옵션도 있다.
+
+## transforms.RandomCrop()
+<pre>
+<code>
+transform = transforms.RandomCrop((210, 280))
+</code>
+</pre>
+* (width, height)의 잘라낼 크기를 설정하면, 그 크기만큼 랜덤으로 잘라낸다.
+* crop의 크기가 이미지의 크기보다 크면 에러가 난다.
+
+## transforms.RandomErasing()
+<pre>
+<code>
+transform = transforms.RandomErasing()
+</code>
+</pre>
+* 랜덤한 부분을 박스 모양으로 지운다.
+* 확률에 따라서는 지우는 부분이 없을수도 있다.
+* 이 함수는 PIL image에 바로 적용할 수가 없기 때문에, 반드시 tensor로 변환해서 써야한다.
+* scale 옵션으로 지울 크기를 조정할 수 있고, ratio 옵션으로 박스의 비율 범위를 조정한다.
+* value 옵션은 RandomPerspective 함수의 fill과 같다.
+
+## transforms.AutoAugment()
+<pre>
+<code>
+transform = transforms.AutoAugment(transforms.AutoAugmentPolicy.IMAGENET)
+</code>
+</pre>
+* 파이토치 내부적으로 정의하고 있는 정책(IMAGENET 등)을 사용해서 자동으로 Augmentation 할 수 있다.
 
 # 성능 비교
 ## 1. 앞머리 분류모델 선정
