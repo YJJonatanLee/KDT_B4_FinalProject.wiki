@@ -1,15 +1,15 @@
 # 모델 서빙
 ## [views.py](https://github.com/YJJonatanLee/KDT_B4_FinalProject/blob/main/finalproject/b4/views.py)
 
+머리 스타일 분류
+* Args:
+    image (Image): 입력 이미지
+* Returns:
+    str: 헤어스타일 분류 결과(bald, braided, bun, long, longwave, medium, mediumwave, pigtails, ponytail, short, shortwave)
+
 ''''python
 
 def hair_style(image):
-    """머리 스타일 분류
-    Args:
-        image (Image): 입력 이미지
-    Returns:
-        str: 헤어스타일 분류 결과(bald, braided, bun, long, longwave, medium, mediumwave, pigtails, ponytail, short, shortwave)
-    """
     model = torchvision.models.efficientnet_b0(weights=None)
     model.classifier = nn.Linear(in_features=1280, out_features=11)
     dir = os.path.dirname(os.path.realpath(__file__)).replace('\\', '/') + '/static/b4/models/hairstyle_efficientnet.pth'
