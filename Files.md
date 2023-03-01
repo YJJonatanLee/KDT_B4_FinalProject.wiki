@@ -48,8 +48,10 @@ Django에서 기본적으로 제공하는 admin.py, apps.py, models.py, views.py
    - 최종 이미지의 db경로이다. 각 이미지는 add_bg_id(사용자 id).png로 저장된다.
 - converted/media/test
    - 생성된 캐릭터 이미지의 db경로이다. 각 이미지는 character_id(사용자 id).png로 저장된다.
+- origin
+   - 이미지 데이터를 송신하기위해 변환한 blob파일을 저장한다.
 - origin_img
-   - 사용자로부터 받아온 이미지는 img.png파일로 저장된다.
+   - 전체 이미지에서 얼굴만 추출한 이미지를 저장한다.
 - test
    - 이미지를 db에 저장하기 위해 임시로 저장해두는 폴더이다.
 # templates
