@@ -40,7 +40,7 @@ transform = transforms.RandomRotation(30)
 ## transforms.Normalize()
 <pre>
 <code>
-transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225])])
+transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225])
 </code>
 </pre>
 * 주어진 각도(degree)에 랜덤하게 회전시킨다. 
