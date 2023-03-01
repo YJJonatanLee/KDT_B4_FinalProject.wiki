@@ -249,8 +249,96 @@ fetch('/start/', {
 }
 ```
 # Share page
-## [views.py](https://github.com/YJJonatanLee/KDT_B4_FinalProject/blob/main/finalproject/b4/views.py)
-## [share_page.html](https://github.com/YJJonatanLee/KDT_B4_FinalProject/blob/main/finalproject/templates/share_page.html)
+## 이미지 저장
+### [views.py](https://github.com/YJJonatanLee/KDT_B4_FinalProject/blob/main/finalproject/b4/views.py)
+```python
+def file_download(request: HttpResponse, id: int) -> HttpResponse:
+	photo = get_object_or_404(Photos, id = id)
+	url = photo.background_photo.url[1:]
+	file_path = urllib.parse.unquote(url)
+	if os.path.exists(file_path):
+		file_type = 'image/png'
+		binary_file = open(file_path, 'rb')
+		response = HttpResponse(binary_file.read(), content_type=file_type)
+		response['Content-Disposition'] = 'attachment; filename=네모네모.png'
+		return response
+	else:
+		message = '알 수 없는 오류가 발행하였습니다.'
+		return HttpResponse("<script>alert('"+ message +"');history.back()'</script>")
+```
+* [share_page.html](https://github.com/YJJonatanLee/KDT_B4_FinalProject/blob/main/finalproject/templates/share_page.html)
+```html
+<a  href="{% url 'download' p.id %}" download="네모네모.png"><img class="save" ... ></a>
+```
+* [urls.py](https://github.com/YJJonatanLee/KDT_B4_FinalProject/blob/main/finalproject/config/urls.py)
+```python
+urlpatterns = [
+	...
+	path('share/download/<int:id>', views.file_download, name='download'),
+]
+```
+## 공유하기
+
+* django social share를 활용하여 facebook, twitter, 링크 복사를 구현하였다.
+### [settings.py](https://github.com/YJJonatanLee/KDT_B4_FinalProject/blob/main/finalproject/config/settings.py)
+```python
+INSTALLED_APPS = [
+	...
+	'django_social_share',
+]
+```
+### [share_page.html](https://github.com/YJJonatanLee/KDT_B4_FinalProject/blob/main/finalproject/templates/share_page.html)
+```html
+{% load social_share %}
+<div class="share_btn1">
+	<!-- facebook -->
+	{% post_to_facebook object_or_url '<img class="facebook" ... >' %}
+	<!-- twitter -->
+	{% post_to_twitter '새로운 글!' post.get_absolute_url '<img class="twitter" ... >' %}
+	<!-- 링크 복사 -->
+	{% copy_to_clipboard object_or_url '<img class="link" ... >'%}
+	{% add_copy_script %}
+</div>
+```
 # Color chage page
-## [views.py](https://github.com/YJJonatanLee/KDT_B4_FinalProject/blob/main/finalproject/b4/views.py)
-## [bg_color.html](https://github.com/YJJonatanLee/KDT_B4_FinalProject/blob/main/finalproject/templates/bg_color.html)
+## DB 저장
+### [views.py](https://github.com/YJJonatanLee/KDT_B4_FinalProject/blob/main/finalproject/b4/views.py)
+* uuid를 통해 해당 db를 불러오고 변경된 색상과 이미지를 저장한다.
+```python
+photo = Photos.objects.filter(uuid = uuid)
+id=photo[0].id
+character_url=photo[0].converted_photo.url
+
+# 배경색 선택
+if request.method == 'POST':
+	color=request.POST.get('color')
+	if color:
+		photo.update(background_color=color)
+	else:
+		color = '#ffffff'
+	# 이미지 저장
+	add_bg_color(photo[0],character_url, color, id)
+```
+### [bg_color.html](https://github.com/YJJonatanLee/KDT_B4_FinalProject/blob/main/finalproject/templates/bg_color.html)
+```html
+<form action="{% url 'color' p.uuid %}" method="POST">
+{% endfor %}
+{% csrf_token %}
+	<!-- 배경색 선택 버튼 -->
+	<div class="color_btn1">
+		<input type="radio" name="color" id="0" value="#ffa3a3" class="color" onclick="changeBg(this.value)" />
+		<label for="0" style="background-color:#ffa3a3;"></label>
+		...
+	</div>
+	...
+</form>
+```
+## 배경색 변경
+### [bg_color.html](https://github.com/YJJonatanLee/KDT_B4_FinalProject/blob/main/finalproject/templates/bg_color.html)
+```html
+<script language="javascript">
+	function changeBg(color) {
+		document.querySelector(".bg_img").style.backgroundColor = color;
+	}
+</script>
+```
