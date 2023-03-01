@@ -1,7 +1,7 @@
 # 모델 서빙
 ## [views.py](https://github.com/YJJonatanLee/KDT_B4_FinalProject/blob/main/finalproject/b4/views.py)
 
-"""
+'''python
 def hair_style(image):
     """머리 스타일 분류
     Args:
@@ -31,86 +31,8 @@ def hair_style(image):
     labels = ['bald','braided','bun','long','longwave','medium','mediumwave','pigtails','ponytail','short','shortwave']
 
     return labels[pred]
-"""
-
-'''
-def front_hair_style(image: Image) -> str:
-
-    """ 앞머리 스타일 분류
-    Args:
-        image (Image): 입력 이미지
-    Returns:
-        str: 헤어스타일 분류 결과(short, shortall, shortfront, shorthalf)
-    """
-
-    model = torchvision.models.mobilenet_v2(weights=None)
-    dir = os.path.dirname(os.path.realpath(__file__)).replace('\\', '/') + '/static/b4/models/fronthair_mobilenetv2_0.pth'
-    model.load_state_dict(torch.load(dir, map_location = 'cpu'))
-
-    preprocess = transforms.Compose([
-        transforms.Resize((210, 280)),
-        transforms.ToTensor(),
-        transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225])
-    ])
-
-    image_tensor = preprocess(image)
-    image_tensor = image_tensor.unsqueeze_(0)
-
-    model.eval()
-
-    output = model(image_tensor)
-    _, pred = torch.max(output, 1)
-
-    labels = ['short', 'shortall', 'shortfront', 'shorthalf']
-
-    return labels[pred]
 '''
 
-'''
-def glasses_style(img):
-
-  """
-  안경 착용 유무 반환하는 함수
-  img: 이미지
-  """
-  
-  # 안경 분류
-  glasses_dict = {0:"o", 1:"x"}
-
-  # device 설정 (cuda:0 혹은 cpu)
-  # device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
-
-  # model load
-  dir = os.path.dirname(os.path.realpath(__file__)).replace('\\', '/') + '/static/b4/models/glasses_mobilenetv2-pretrained.pth'
-  glasses_model = torchvision.models.mobilenet_v2(weights=None)
-  fc = nn.Sequential(
-      nn.Linear(1280, 512),
-      nn.ReLU(), 
-      nn.Linear(512, 128),
-      nn.ReLU(), 
-      nn.Linear(128, 32), 
-      nn.ReLU(), 
-      nn.Linear(32, 2)
-  )
-  glasses_model.classifier = fc
-  glasses_model.load_state_dict(torch.load(dir, map_location = 'cpu'))
-  # glasses_model.to(device)
-
-  # 이미지 전처리
-  preprocess = transforms.Compose([
-        transforms.Resize((224, 224)),
-        transforms.ToTensor()
-    ])
-  image_tensor = preprocess(img)
-  image_tensor = image_tensor.unsqueeze_(0)
-
-  # prediction
-  glasses_model.eval()
-  output = glasses_model(image_tensor)
-  _, pred = output.max(dim = 1)
-
-  return glasses_dict[pred.item()]
-'''
 
 
 # Start page & Loading page
