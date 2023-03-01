@@ -1,7 +1,7 @@
 # 모델 서빙
 ## [views.py](https://github.com/YJJonatanLee/KDT_B4_FinalProject/blob/main/finalproject/b4/views.py)
 
-'''python
+''''python
 def hair_style(image):
     """머리 스타일 분류
     Args:
@@ -31,7 +31,7 @@ def hair_style(image):
     labels = ['bald','braided','bun','long','longwave','medium','mediumwave','pigtails','ponytail','short','shortwave']
 
     return labels[pred]
-'''
+''''
 
 
 
