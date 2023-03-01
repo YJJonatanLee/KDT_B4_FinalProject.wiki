@@ -162,9 +162,68 @@ if(rescode==200):
 		emotion = '4'
 ```
 ## [start.js](https://github.com/YJJonatanLee/KDT_B4_FinalProject/blob/main/finalproject/b4/static/b4/js/start.js) & [start.css](https://github.com/YJJonatanLee/KDT_B4_FinalProject/blob/main/finalproject/b4/static/b4/css/start.css)
-### 시작페이지
-* 카메라
-* 갤러리
+### 시작페이지  
+* API를 사용하여 웹캠을 구현 가능하도록 하는 함수이다.
+```javascript
+navigator.mediaDevices.getUserMedia({ video: true }).then(stream => {
+    video.srcObject = stream;
+});
+```
+* 처음 화면 or 카메라버튼 클릭 시 스트리밍 중인 화면이 나오게 하는 함수이다.
+```javascript
+function camera() {
+    if (camera_btn.innerText === '촬영') {
+        gallery_check=true;
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        context.drawImage(video, 0, 0);
+        const imageData = canvas.toDataURL('image/png');
+        image.src = imageData;
+        camera_btn.innerText = '재촬영';
+        guideline.style.display = "none";
+        video.style.direction = 'none';
+
+        image.style.display = "block";
+        count++;
+
+
+    } else if (camera_btn.innerText === '재촬영' || camera_btn.innerText === '카메라') {
+        camera_btn.innerText = '촬영';
+        guideline.style.display = "block";
+        video.style.direction = 'block';
+
+        image.style.display = "none";
+
+    }
+}
+});
+```
+
+* 스크린샷을 지원하는 함수이다.
+```javascript
+document.getElementById('fileinput').addEventListener('change', function (evt) {
+    if(evt.target.value == "" && count===0) {
+        alert("취소");
+        gallery_check=false;
+    }
+    else{
+        gallery_check=true;
+        count++;
+    }
+
+    var tgt = evt.target || window.event.srcElement,
+        files = tgt.files;
+    if (FileReader && files && files.length) {
+        var fr = new FileReader();
+        fr.onload = function () {
+            document.getElementById('image').src = fr.result;
+        }
+        fr.readAsDataURL(files[0]);
+    }
+
+});
+```
+
 ### 페이지 이동(시작->로딩)
 * 사진이 선택되었는지 확인하고 classList.add/remove를 활용하여 화면 전환 효과를 주었다.
 * javascript
