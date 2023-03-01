@@ -87,12 +87,25 @@ transform = transforms.AutoAugment(transforms.AutoAugmentPolicy.IMAGENET)
 
 # 성능 비교
 ## 1. 앞머리 분류모델 선정
+<img width="603" alt="스크린샷 2023-03-01 오전 11 34 56" src="https://user-images.githubusercontent.com/46258521/222030547-108d09c8-a11f-4035-aec3-f2fbcd983e0d.png">
 
-
+* efficientnet, mobilenet, resnet, shufflenet을 앞머리 분류 task에 적용.
+* 실험 결과, 선정한 네 모델 중 가장 정확도가 높고 loss가 낮은 모델은 shufflenet으로, 97.9%의 정확도와 0.03의 loss값을 보임.
+* 따라서 앞머리 분류 task에서 shufflenet을 선정
 
 ## 2. 헤어스타일 분류모델 선정
+<img width="600" alt="스크린샷 2023-03-01 오전 10 22 26" src="https://user-images.githubusercontent.com/46258521/222030436-0f4e95c8-96e9-400d-97ff-05e694dd2789.png">
+
+* efficientnet, mobilenet, resnet, shufflenet을 헤어스타일 분류 task에 적용.
+* 실험 결과, 선정한 네 모델 중 가장 정확도가 높고 loss가 낮은 모델은 efficientnet으로, 97.6%의 정확도와 0.0의 loss값을 보임.
+* 따라서 앞머리 분류 task에서 efficientnet을 선정
 
 ## 3. augmentation을 통한 헤어스타일 분류모델 일반화
+### augmentation 추가 적용 이전
+![image](https://user-images.githubusercontent.com/46258521/222032173-ae95c12b-f1e1-4859-815d-a6c3828c4a7e.png)
+### augmentaion 추가 적용 이후
+![다운로드](https://user-images.githubusercontent.com/46258521/222032266-23afd8c8-e9b8-4d2d-9167-3f842ce13667.png)
+
 
 # 결과
 
