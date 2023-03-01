@@ -101,13 +101,20 @@ transform = transforms.AutoAugment(transforms.AutoAugmentPolicy.IMAGENET)
 * 따라서 앞머리 분류 task에서 efficientnet을 선정
 
 ## 3. augmentation을 통한 헤어스타일 분류모델 일반화
+### 분류모델 일반화 방법
+* 수집한 Dataset 이외에 다른 test dataset을 만들어 헤어스타일 분류모델의 일반화 성능이 어떻게 되는지 측정한다.
+
 ### augmentation 추가 적용 이전
 ![image](https://user-images.githubusercontent.com/46258521/222032173-ae95c12b-f1e1-4859-815d-a6c3828c4a7e.png)
-*
-*
+* Input Data 2배 증가시킴
+* 각각의 Data에 좌우반전, 30도 회전, 정규화 적용함
+* 일반화 성능은 정확도 61%, loss값은 1.71
+
 ### augmentaion 추가 적용 이후
 ![다운로드](https://user-images.githubusercontent.com/46258521/222032266-23afd8c8-e9b8-4d2d-9167-3f842ce13667.png)
-
+* Input Data 3배 증가시킴
+* 각각의 Data에 (좌우반전, 아핀 변환, 정규화), (랜덤크롭, 좌우반전, 아핀 변환, 정규화)
+* 일반화 성능은 정확도 61%, loss값은 1.71
 
 # 결과
 
