@@ -103,6 +103,8 @@ transform = transforms.AutoAugment(transforms.AutoAugmentPolicy.IMAGENET)
 ## 3. augmentation을 통한 헤어스타일 분류모델 일반화
 ### augmentation 추가 적용 이전
 ![image](https://user-images.githubusercontent.com/46258521/222032173-ae95c12b-f1e1-4859-815d-a6c3828c4a7e.png)
+*
+*
 ### augmentaion 추가 적용 이후
 ![다운로드](https://user-images.githubusercontent.com/46258521/222032266-23afd8c8-e9b8-4d2d-9167-3f842ce13667.png)
 
