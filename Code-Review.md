@@ -1,6 +1,6 @@
 # 모델 서빙
 ## [views.py](https://github.com/YJJonatanLee/KDT_B4_FinalProject/blob/main/finalproject/b4/views.py)
-* 해당 파일에는 헤어스타일(hair_style), 앞머리 스타일(front_hair_style), 안경 유무(glasses_style)에 한 모델이 서빙되어 있다.
+* 해당 파일에는 헤어스타일(hair_style), 앞머리 스타일(front_hair_style), 안경 유무(glasses_style)에 대한 모델이 서빙되어 있다.
 * 각 모델에 대한 설명은 [Models](https://github.com/YJJonatanLee/KDT_B4_FinalProject/wiki/Models)에서 확인할 수 있다.
 * 예시 코트(헤어 스타일 분류)
 ```python
