@@ -9,3 +9,5 @@
 # Refernces
 - [API(Clova Face Recognition)](https://developers.naver.com/docs/clova/api/CFR/API_Guide.md#Overview)
 - [Pytorch](https://pytorch.org/vision/main/models.html)
+- [Django](https://docs.djangoproject.com/ko/4.1/intro/)  
+
