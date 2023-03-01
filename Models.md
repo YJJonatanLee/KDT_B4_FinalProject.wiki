@@ -113,8 +113,8 @@ transform = transforms.AutoAugment(transforms.AutoAugmentPolicy.IMAGENET)
 ### augmentaion 추가 적용 이후
 ![다운로드](https://user-images.githubusercontent.com/46258521/222032266-23afd8c8-e9b8-4d2d-9167-3f842ce13667.png)
 * Input Data 3배 증가시킴
-* 각각의 Data에 (좌우반전, 아핀 변환, 정규화), (랜덤크롭, 좌우반전, 아핀 변환, 정규화)
-* 일반화 성능은 정확도 61%, loss값은 1.71
+* 각각의 Data에 (좌우반전, 아핀 변환, 정규화), (랜덤크롭, 좌우반전, 30도 회전, 부분 지우기, 정규화), (autoaugment, 정규화)
+* 일반화 성능은 정확도 73%, loss값은 1.05
 
 # 결과
 
