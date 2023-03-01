@@ -19,20 +19,16 @@
 # Augmentation
 
 ## transforms.RandomHorizontalFlip()
-<pre>
-<code>
+```python
 transforms.RandomHorizontalFlip(p=0.5)
-</code>
-</pre>
+```
 * 이미지를 좌우반전한다.
 * 확률의 기본값은 50%로, p 옵션으로 확률을 조정할 수 있다.
 
 ## transforms.RandomRotation()
-<pre>
-<code>
+```python
 transform = transforms.RandomRotation(30)
-</code>
-</pre>
+```
 * 주어진 각도(degree)에 랜덤하게 회전시킨다. 
 * 각도는 (-degree, +degree) 사이만큼 회전한다.
 * center 옵션으로 회전의 중심점을 지정할 수 있다.
