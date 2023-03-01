@@ -167,6 +167,8 @@ navigator.mediaDevices.getUserMedia({ video: true }).then(stream => {
 ```
 * 처음 화면 or 카메라버튼 클릭 시 스트리밍 중인 화면이 나오게 하는 함수이다.
 ```javascript
+let count = 0;
+
 function camera() {
     if (camera_btn.innerText === '촬영') {
         gallery_check=true;
