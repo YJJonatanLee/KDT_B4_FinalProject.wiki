@@ -88,6 +88,8 @@ transform = transforms.AutoAugment(transforms.AutoAugmentPolicy.IMAGENET)
 # 성능 비교
 ## 1. 앞머리 분류모델 선정
 
+
+
 ## 2. 헤어스타일 분류모델 선정
 
 ## 3. augmentation을 통한 헤어스타일 분류모델 일반화
